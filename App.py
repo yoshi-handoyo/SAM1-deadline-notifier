@@ -3,7 +3,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import pdfplumber
 import re
-from windows_toasts import Toast, WindowsToaster
+try:
+    from windows_toasts import Toast, WindowsToaster
+    TOAST_AVAILABLE = True
+except Exception:
+    Toast = None
+    WindowsToaster = None
+    TOAST_AVAILABLE = False
 import sqlite3
 from urllib.parse import urlsplit
 from urllib.request import urlopen
@@ -385,10 +391,21 @@ if jadwal_pengingat and st.button("Tes notifikasi dari jadwal saya"):
     terdekat = min(jadwal_pengingat, key=lambda item: item[4])
     _, jenis, nama, kategori, tanggal = terdekat
 
-    notifikasi = Toast()
-    notifikasi.text_fields = [
-        nama,
-        f"Sisa waktu: {sisa_waktu(tanggal)}\nTenggat: {format_waktu(tanggal)}",
-    ]
+    # notifikasi = Toast()
+    # notifikasi.text_fields = [
+    #     nama,
+    #     f"Sisa waktu: {sisa_waktu(tanggal)}\nTenggat: {format_waktu(tanggal)}",
+    # ]
 
-    WindowsToaster("Panda Ngantuk").show_toast(notifikasi)
+    # WindowsToaster("Panda Ngantuk").show_toast(notifikasi)
+
+if TOAST_AVAILABLE:
+    try:
+        notifikasi = Toast()
+        notifikasi.text_fields = [
+            nama,
+            f"Sisa waktu: {sisa_waktu(tanggal)}\nTenggat: {format_waktu(tanggal)}",
+        ]
+        WindowsToaster("Panda Ngantuk").show_toast(notifikasi)
+    except Exception:
+        pass
