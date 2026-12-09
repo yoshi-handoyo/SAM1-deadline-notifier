@@ -1,0 +1,4 @@
+streamlit>=1.40.0
+icalendar>=6.0.0
+pdfplumber>=0.11.0
+windows-toasts>=1.2.0; sys_platform == "win32"
